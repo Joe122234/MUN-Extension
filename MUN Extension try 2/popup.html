@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  width: 380px; 
+  background-color: #f5ebe0;
+  color: #4a4e69; 
+  font-family: 'Montserrat', sans-serif;
+  padding: 15px;
+  font-size: 13px;
+}
+
+.glass-panel {
+  background-color: #f5ebe0;
+  border: 1px solid #d6ccc2;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+textarea, input { 
+  width: 100%; 
+  border: 1px solid #d6ccc2;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: #ffffff;
+  font-family: 'Montserrat', sans-serif; 
+  font-size: 12px;
+  color: #2b2d42;
+  transition: all 0.2s ease;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: #9a8c98;
+  background: #ffffff;
+}
+
+textarea { 
+  min-height: 110px; 
+  resize: none; 
+  line-height: 1.6;
+}
+
+.btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btn-group.full {
+  grid-template-columns: 1fr;
+}
+
+button { 
+  padding: 10px;
+  border: 1px solid #d6ccc2;
+  background: #ffffff;
+  color: #4a4e69;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+button:hover { 
+  background: #edede9;
+  border-color: #9a8c98;
+}
+
+button:active { 
+  background: #d6ccc2;
+  transform: translateY(1px); 
+}
+
+#b-agn {
+  border-color: #e07a5f;
+  color: #e07a5f;
+}
+
+#b-agn:hover {
+  background: #fff5f2;
+}
+
+#b-analyze {
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+#b-analyze:hover {
+  background: #f0f6ff;
+}
+
+.status {
+  font-size: 10px;
+  color: #9a8c98;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+::placeholder { 
+  color: #2b2d42;
+  opacity: 0.6;
+}
+  </style>
+</head>
+<body>
+  <div class="glass-panel">
+    <textarea id="textInput" placeholder="Paste resolution text..."></textarea>
+    
+    <div class="btn-group">
+      <button id="b-for">For</button>
+      <button id="b-agn">Against</button>
+    </div>
+    
+    <div class="btn-group">
+      <button id="b-poi">POI</button>
+      <button id="b-cite">Cite</button>
+    </div>
+
+    <div class="btn-group">
+      <button id="b-amend">Amend</button>
+      <button id="b-analyze">Analyze</button>
+    </div>
+
+    <div id="caucus-section" style="margin-bottom:10px;">
+      <div style="font-size:9px;font-weight:700;color:#9a8c98;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Moderated Caucus Generator</div>
+      <input id="c-country" placeholder="Your country (e.g. Myanmar)" style="margin-bottom:8px;">
+      <input id="c-committee" placeholder="Committee (e.g. UNGA)" style="margin-bottom:8px;">
+      <input id="c-topic" placeholder="Topic (e.g. ATS Among Youth)" style="margin-bottom:8px;">
+      <button id="b-caucus" style="width:100%;border-color:#9a8c98;color:#9a8c98;">Generate Caucus Kit</button>
+    </div>
+    
+    <input id="glink" placeholder="Google Doc Link (optional)">
+    
+    <div class="status" id="status">Ready</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "MUN Tactical AI",
+  "version": "1.5.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://api.cerebras.ai/*", "https://docs.google.com/document/*", "https://humanize.undetectable.ai/*"],
+  "action": { "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
